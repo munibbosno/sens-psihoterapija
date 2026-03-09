@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SENS – Senada Bosno</title>
+<style>
+body{font-family: Arial, sans-serif;margin:0;background:#f4f7fb;color:#333;scroll-behavior:smooth;}
+header{background:#2f5d8a;color:white;padding:25px;text-align:center;}
+nav{background:#24496d;color:white;display:flex;justify-content:center;gap:20px;padding:10px;position:sticky;top:0;z-index:100;}
+nav a{color:white;text-decoration:none;font-weight:bold;padding:10px;cursor:pointer;}
+nav a:hover{background:#1b3450;border-radius:5px;}
+.dropdown{position:relative;}
+.dropdown-content{display:none;position:absolute;background:#24496d;top:40px;min-width:150px;flex-direction:column;}
+.dropdown-content a{color:white;padding:10px;display:block;}
+.dropdown:hover .dropdown-content{display:flex;}
+section{padding:60px 20px;}
+.hero{background:#e9f0f7;text-align:center;}
+.hero h1{font-size:36px;}
+.services{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;}
+.card{background:white;padding:20px;width:280px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,0.1);}
+.booking{background:#ffffff;margin:40px auto;padding:30px;max-width:600px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,0.1);}
+input, select, textarea{width:100%;padding:10px;margin-top:10px;margin-bottom:15px;border-radius:6px;border:1px solid #ccc;}
+button{background:#2f5d8a;color:white;border:none;padding:12px 20px;border-radius:6px;cursor:pointer;font-size:16px;}
+button:hover{background:#1b3b61;}
+footer{background:#24496d;color:white;text-align:center;padding:25px;margin-top:40px;}
+iframe{width:100%;height:300px;border:0;margin-top:20px;}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@2/dist/email.min.js"></script>
+<script>
+(function(){emailjs.init('YOUR_EMAILJS_USER_ID');})(); // ubaci svoj EmailJS User ID
+function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function sendBooking(e){
+ e.preventDefault();
+ emailjs.send('YOUR_SERVICE_ID','YOUR_TEMPLATE_ID',{
+   from_name: this.name.value,
+   from_email: this.email.value,
+   from_phone: this.phone.value,
+   service: this.service.value,
+   date: this.date.value,
+   message: this.message.value,
+   to_email: 'senada.bosno@gmail.com'
+ }).then(function(response){
+   document.getElementById('bookingMessage').style.display='block';
+ }, function(error){alert('Došlo je do greške, pokušajte ponovo.');});
+ this.reset();
+}
+</script>
+</head>
+<body>
+<header>
+<h1>SENS</h1>
+<p>Senada Bosno – samostalni sistemski porodični psihoterapeut</p>
+</header>
+<nav>
+<a onclick="scrollToSection('hero')">Početna</a>
+<a onclick="scrollToSection('services')">Usluge</a>
+<div class="dropdown">
+<a>O nama &#9662;</a>
+<div class="dropdown-content">
+<a onclick="scrollToSection('biografija')">Biografija</a>
+<a onclick="scrollToSection('edukacija')">Edukacija</a>
+<a onclick="scrollToSection('certifikati')">Certifikati</a>
+</div>
+</div>
+<a onclick="scrollToSection('kontakt')">Kontakt</a>
+</nav>
+<section id="hero" class="hero">
+<h1>Podrška Vašoj porodici i Vama</h1>
+<p>Porodična i sistemska psihoterapija za bolji kvalitet života</p>
+</section>
+<section id="services" class="services">
+<div class="card"><h3>Porodična terapija</h3><p>Rad sa porodicama na poboljšanju komunikacije i rješavanju konflikata.</p></div>
+<div class="card"><h3>Partnersko savjetovanje</h3><p>Pomoć partnerima u prevazilaženju problema i jačanju odnosa.</p></div>
+<div class="card"><h3>Individualna terapija</h3><p>Psihološka podrška za stres, anksioznost i životne izazove.</p></div>
+</section>
+<section class="booking">
+<h2>Zakažite termin online</h2>
+<form id="bookingForm" onsubmit="sendBooking.call(this,event)">
+<input type="text" placeholder="Ime i prezime" name="name" required>
+<input type="email" placeholder="Email" name="email" required>
+<input type="tel" placeholder="Telefon" name="phone">
+<select name="service" required>
+<option value="">Odaberite uslugu</option>
+<option>Porodična terapija</option>
+<option>Partnersko savjetovanje</option>
+<option>Individualna terapija</option>
+</select>
+<input type="datetime-local" name="date">
+<textarea placeholder="Kratko opišite razlog dolaska" name="message"></textarea>
+<button type="submit">Pošalji zahtjev</button>
+</form>
+<p id="bookingMessage" style="color:green; display:none;">Vaš zahtjev je poslan!</p>
+</section>
+<section id="biografija"><h2>Biografija</h2><p>Senada Bosno, samostalni sistemski porodični psihoterapeut...</p></section>
+<section id="edukacija"><h2>Edukacija</h2><p>Detalji edukacije i certifikata...</p></section>
+<section id="certifikati"><h2>Certifikati</h2><p>Lista sertifikata i stručnih zvanja...</p></section>
+<footer id="kontakt">
+<p><strong>Telefon:</strong> 062 392 830</p>
+<p><strong>Adresa:</strong> Grdonj 80</p>
+<p>SENS – Senada Bosno</p>
+<iframe src="https://www.google.com/maps?q=Grdonj+80+Sarajevo&output=embed"></iframe>
+</footer>
+</body>
+</html>
